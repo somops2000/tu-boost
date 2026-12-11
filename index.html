@@ -33,13 +33,12 @@
   .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 18px; border-radius: 999px; background: rgba(5,50,54,.55); border: 1.5px solid rgba(201,251,248,.65); font-weight: 900; font-size: 16px; letter-spacing: .02em; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   .brand i { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(180deg, #19A7A0, #0E6E72); display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 14px; color: #fff; }
 
-  /* Santa's sleigh: flies in, then floats; can be dragged anywhere */
-  .spacer { height: 98px; }
-  .sleigh { position: fixed; z-index: 9; top: 0; left: 0; width: 170px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; visibility: hidden; }
-  .sleigh.dragging { cursor: grabbing; }
-  .sleigh .flip { transition: transform .35s ease; }
-  .sleigh.face-left .flip { transform: scaleX(-1); }
-  .sleigh img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; animation: float 3.2s ease-in-out infinite; }
+  /* Santa's sleigh: loops across the top, left to right */
+  .lane { position: relative; height: 98px; margin: 0 -18px; pointer-events: none; overflow-x: clip; }
+  .sleigh { position: absolute; top: 4px; left: 0; width: 170px; animation: fly 15s linear infinite; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .sleigh img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+  @keyframes fly { 0% { transform: translate(-220px, 30px) rotate(4deg); } 25% { transform: translate(calc(25vw - 85px), 8px) rotate(2deg); } 50% { transform: translate(calc(50vw - 85px), 26px) rotate(4deg); } 75% { transform: translate(calc(75vw - 85px), 6px) rotate(2deg); } 100% { transform: translate(calc(100vw + 40px), 24px) rotate(4deg); } }
+  @media (min-width: 520px) { @keyframes fly { 0% { transform: translate(-220px, 30px) rotate(4deg); } 50% { transform: translate(155px, 22px) rotate(3deg); } 100% { transform: translate(540px, 24px) rotate(4deg); } } }
   @keyframes float { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(-1deg); } }
 
   /* Hero */
@@ -95,13 +94,14 @@
   .good ul { margin: 6px 0 0; padding-left: 18px; }
 
   /* Land */
-  .land { position: relative; margin: 50px calc(50% - 50vw) 0; }
+  .land { position: relative; margin: 50px calc(50% - 50vw) 0; isolation: isolate; }
+  .land::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; top: calc(min(100vw, 620px) * 0.4267 - 130px); background: url("assets/snow-bank.webp") center top / auto 300px repeat-x, linear-gradient(180deg, transparent 290px, #A4C0D8 290px); }
   .ground-box { position: relative; max-width: 620px; margin: 0 auto; }
   .ground-box > img.ground { display: block; width: 100%; height: auto; }
   .reindeer { position: absolute; left: 50%; bottom: 10%; width: 25%; transform: translateX(-50%); cursor: pointer; filter: drop-shadow(0 8px 8px rgba(40,80,90,.25)); }
   .reindeer img { display: block; width: 100%; height: auto; transform-origin: 50% 100%; animation: sway2 3.4s ease-in-out infinite; }
   @keyframes sway2 { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
-  .snowfield { padding: 0 18px calc(170px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, #E7F3F6 0%, #F4FAFB 100%); margin-top: -2px; }
+  .snowfield { padding: 14px 18px calc(28px + env(safe-area-inset-bottom)); }
   footer { max-width: 444px; margin: 0 auto; font-size: 12px; line-height: 1.6; text-align: center; color: #fff; background: var(--teal-deep); border-radius: 16px; padding: 12px 14px; }
 
   /* Snowman guide */
@@ -142,7 +142,7 @@
 <main class="page">
   <header><div class="brand">TrustCard</div></header>
 
-  <div class="spacer" aria-hidden="true"></div>
+  <div class="lane" aria-hidden="true"><div class="sleigh" id="sleigh"><img src="assets/sleigh.webp" alt=""></div></div>
 
   <section class="hero">
     <h1><img src="assets/headline.webp" width="1000" height="390" alt="Merry Christmas! Your Christmas Boost is here"></h1>
@@ -155,7 +155,7 @@
         <div class="cd-tile"><span class="cd-num" id="cdM">00</span><span class="cd-unit">Mins</span></div>
         <div class="cd-tile"><span class="cd-num" id="cdS">00</span><span class="cd-unit">Secs</span></div>
       </div>
-      <div class="cd-dates">9 – 24 December 2026</div>
+      <div class="cd-dates">11 – 24 December 2026</div>
     </div>
   </section>
 
@@ -198,12 +198,11 @@
       <div class="reindeer" id="reindeer" aria-hidden="true"><img src="assets/reindeer.webp" width="270" height="420" alt=""></div>
     </div>
     <div class="snowfield">
-      <footer><strong>Christmas Boost: 9 – 24 December 2026.</strong> For selected TrustCard customers. 5% extra, up to 5 points per trade, on a single completed trade of 90 points or more. One coupon per trade. Unused coupons expire on 24 December, 11:59 PM.</footer>
+      <footer><strong>Christmas Boost: 11 – 24 December 2026.</strong> For selected TrustCard customers. 5% extra, up to 5 points per trade, on a single completed trade of 90 points or more. One coupon per trade. Unused coupons expire on 24 December, 11:59 PM.</footer>
     </div>
   </div>
 </main>
 
-<div class="sleigh" id="sleigh" aria-hidden="true"><div class="flip"><img src="assets/sleigh.webp" alt=""></div></div>
 
 <div class="guide" id="guide">
   <button class="guide-btn" id="guideBtn" type="button" aria-label="Show the snowman's message"><span class="flip"><img id="guideImg" src="assets/snowman-wave.webp" alt=""></span></button>
@@ -214,7 +213,7 @@
   // ===== Edit here =====
   const APP_NAME = 'TrustCard';
   const COUPON_PATH = 'Home › Bonus Coupon';
-  const CAMPAIGN_START = '2026-12-09T00:00:00+01:00';   // Nigeria time
+  const CAMPAIGN_START = '2026-12-11T00:00:00+01:00';   // Nigeria time
   const CAMPAIGN_END   = '2026-12-24T23:59:59+01:00';
   const GUIDE = {
     hello:  { pose: 'wave',  text: 'Brrr, hello! Your Christmas treat is waiting. Tap the gift!' },
@@ -225,7 +224,7 @@
       { pose: 'point', text: 'Tap the reindeer for a little frosty magic ❄️' },
       { pose: 'wave',  text: 'Check-in coins work together with your coupon. Nice, right?' }
     ],
-    before: { pose: 'wave', text: 'Brrr, almost time! Your treat unwraps on 9 December.' },
+    before: { pose: 'wave', text: 'Brrr, almost time! Your treat unwraps on 11 December.' },
     ended:  { pose: 'wave', text: 'Our Christmas treat has ended. Thank you for trading with TrustCard!' }
   };
   const SNOWFLAKES = 36;
@@ -329,7 +328,7 @@
     handle.addEventListener('pointerup', end); handle.addEventListener('pointercancel', end);
     handle.addEventListener('click', e => { if (el.dataset.justDragged) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   }
-  addEventListener('resize', () => { ['guide', 'sleigh'].forEach(id => { const el = $(id); if (el.dataset.x != null) moveTo(el, +el.dataset.x, +el.dataset.y); }); });
+  addEventListener('resize', () => { ['guide'].forEach(id => { const el = $(id); if (el.dataset.x != null) moveTo(el, +el.dataset.x, +el.dataset.y); }); });
 
   // ----- Snowman guide -----
   const guide = $('guide'), guideBtn = $('guideBtn'), guideImg = $('guideImg'), bubble = $('bubble'), bubbleText = $('bubbleText');
@@ -522,23 +521,8 @@
     if (sparks.length || magicOn) requestAnimationFrame(step); else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
   }
 
-  // Tap Santa's sleigh: sleigh bells + "Ho ho ho, Merry Christmas" + a sparkle (drag to move it)
+  // Tap Santa's sleigh: sleigh bells + "Ho ho ho, Merry Christmas" + a sparkle
   const sleigh = $('sleigh');
-  draggable(sleigh, sleigh);
-  // Santa flies in from the left (facing right) and stops near the top, then floats there
-  setTimeout(() => {
-    const pageLeft = Math.max(0, (innerWidth - 480) / 2), pageW = Math.min(innerWidth, 480);
-    const tx = pageLeft + pageW * 0.5 - sleigh.offsetWidth * 0.62, ty = 84;
-    moveTo(sleigh, tx, ty); sleigh.style.visibility = 'visible';
-    if (!reduceMotion) {
-      const a = sleigh.animate([
-        { transform: `translate(${-sleigh.offsetWidth - 40}px, ${ty + 50}px)` },
-        { transform: `translate(${tx * 0.55}px, ${ty - 30}px)`, offset: 0.55 },
-        { transform: `translate(${tx}px, ${ty}px)` }
-      ], { duration: 2200, easing: 'cubic-bezier(.25,.8,.35,1)' });
-      a.id = 'flyin';
-    }
-  }, 600);
   sleigh.addEventListener('click', () => {
     if (performance.now() - SFX.santa.last < 4000) return;
     playFile('bells', 0, 0.45, 2.8); playFile('santa', 250, 0.8);
